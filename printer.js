@@ -986,11 +986,19 @@ function buildBusinessHeader(
         );
     }
 
-    // Align Website and Email to the LEFT
-    const hasWebsiteOrEmail = business.website || business.email;
-    if (hasWebsiteOrEmail) {
+    // Align Website, Phone line and Email to the LEFT
+    const hasContactInfo = business.phone || business.website || business.email;
+    if (hasContactInfo) {
         output.push(ESC_POS.alignLeft);
-        
+
+        if (business.phone) {
+            output.push(
+                encodeLines(
+                    wrapText(`Teléfono: ${business.phone}`, width)
+                )
+            );
+        }
+
         if (business.website) {
             output.push(
                 encodeLines(
