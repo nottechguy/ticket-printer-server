@@ -1002,7 +1002,7 @@ function buildBusinessHeader(
         if (business.website) {
             output.push(
                 encodeLines(
-                    wrapText(`Web: ${business.website}`, width)
+                    wrapText(`Sitio web: ${business.website}`, width)
                 )
             );
         }
@@ -1011,7 +1011,7 @@ function buildBusinessHeader(
             output.push(
                 encodeLines(
                     wrapText(
-                        `Email: ${business.email}`,
+                        `Correo electrónico: ${business.email}`,
                         width
                     )
                 )
